@@ -176,6 +176,16 @@ public final class ConfigServerImpl extends ConfigImpl implements ConfigServer {
 		// instance=this;
 		this.updateInfo = updateInfo;
 		instance = this;
+
+		// Initialize LSP server if enabled
+		if (!essentialOnly) {
+			try {
+				lucee.runtime.lsp.LSPEndpointFactory.getInstance(this, false);
+			}
+			catch (IOException e) {
+				LogUtil.log(this, "lsp", e);
+			}
+		}
 	}
 
 	FunctionLib getCoreFLDs() throws FunctionLibException {

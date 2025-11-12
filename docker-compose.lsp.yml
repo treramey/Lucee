@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  lucee-lsp:
+    build:
+      context: .
+      dockerfile: Dockerfile.lsp
+    container_name: lucee-lsp-server
+    ports:
+      - "8080:8080"   # Lucee web server
+      - "2089:2089"   # LSP server port
+    environment:
+      # LSP Configuration
+      - LUCEE_LSP_ENABLED=true
+      - LUCEE_LSP_PORT=2089
+      - LUCEE_LSP_COMPONENT=org.lucee.cfml.lsp.LSPEndpoint
+      - LUCEE_LSP_STATELESS=false
+
+      # Optional: Lucee configuration
+      - LUCEE_ADMIN_PASSWORD=password
+
+    volumes:
+      # Optional: Mount your CFML code
+      - ./webroot:/usr/local/tomcat/webapps/ROOT
+
+    networks:
+      - lucee-network
+
+networks:
+  lucee-network:
+    driver: bridge
